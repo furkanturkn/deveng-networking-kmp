@@ -1,4 +1,3 @@
-import com.vanniktech.maven.publish.SonatypeHost
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
@@ -101,10 +100,6 @@ android {
 }
 
 mavenPublishing {
-    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
-
-    signAllPublications()
-
     coordinates(
         group.toString(),
         "networking-kmp",
@@ -135,6 +130,17 @@ mavenPublishing {
             connection = "scm:git:git://github.com/furkanturkn/deveng-networking-kmp.git"
             developerConnection =
                 "scm:git:ssh://git@github.com/furkanturkn/deveng-networking-kmp.git"
+        }
+    }
+}
+
+publishing {
+    repositories {
+        maven {
+            name = "nexus"
+            val targetRepository = if (version.toString().endsWith("-SNAPSHOT")) "maven-snapshots" else "maven-releases"
+            url = uri("https://nexus.pinqponq.io/repository/$targetRepository/")
+            credentials(PasswordCredentials::class)
         }
     }
 }
