@@ -17,6 +17,8 @@ dependencies {
 }
 ```
 
+New versions are published to the company Nexus (`https://nexus.pinqponq.io/repository/maven-releases/`) and no longer to Maven Central. Nexus has no anonymous access, so a build needs a Nexus account. See the Nexus package guide of pinq-doq for the repository block and the `nexusUsername` / `nexusPassword` Gradle properties.
+
 ### Basic Setup
 
 ```kotlin
