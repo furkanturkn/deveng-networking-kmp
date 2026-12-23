@@ -2,12 +2,14 @@ package networking.util
 
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.headers
+import io.ktor.client.request.forms.FormDataContent
 import io.ktor.client.request.forms.MultiPartFormDataContent
 import io.ktor.client.request.forms.formData
 import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMessageBuilder
 import io.ktor.http.URLBuilder
+import io.ktor.http.parameters
 import networking.DevengNetworkingModule
 
 public fun logDebug(
@@ -154,6 +156,17 @@ public fun createMultipartContent(
             
             // Add additional fields
             additionalFields?.forEach { (key, value) ->
+                append(key, value)
+            }
+        }
+    )
+}
+
+@PublishedApi
+internal fun createFormUrlEncodedContent(formFields: Map<String, String>): FormDataContent {
+    return FormDataContent(
+        parameters {
+            formFields.forEach { (key, value) ->
                 append(key, value)
             }
         }

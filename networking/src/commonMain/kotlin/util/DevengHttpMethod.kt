@@ -8,7 +8,10 @@ public enum class DevengHttpMethod {
     PUT,
     PATCH,
     DELETE,
-    MULTIPART
+    MULTIPART,
+
+    /** Always a POST. The body holds only the `additionalFormFields`, so a `requestBody` is not sent. */
+    FORM_URLENCODED
 }
 
 public fun DevengHttpMethod.toKtorHttpMethod(): HttpMethod {
@@ -19,5 +22,6 @@ public fun DevengHttpMethod.toKtorHttpMethod(): HttpMethod {
         DevengHttpMethod.PATCH -> HttpMethod.Patch
         DevengHttpMethod.DELETE -> HttpMethod.Delete
         DevengHttpMethod.MULTIPART -> HttpMethod.Post
+        DevengHttpMethod.FORM_URLENCODED -> HttpMethod.Post
     }
 }

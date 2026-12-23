@@ -74,6 +74,7 @@ suspend fun getUser(userId: String): User {
 |---------|-------------|
 | 🌐 **Full REST API Support** | GET, POST, PUT, DELETE with automatic serialization |
 | 📁 **File Upload Support** | Simple multipart file uploads with MIME detection |
+| 📝 **Form Requests** | `application/x-www-form-urlencoded` request bodies |
 | 🔄 **WebSocket Management** | Connection pooling, lifecycle events, automatic reconnection |
 | 🎯 **Multiplatform** | Android, iOS, Desktop (JVM), WebAssembly |
 | 🔒 **Authentication** | Bearer tokens, cookie sessions, CSRF, and refresh-on-401 |
@@ -299,6 +300,29 @@ suspend fun uploadFile(fileName: String, fileData: ByteArray): UploadResponse {
 - **Type-safe responses** with automatic JSON parsing
 - **Same error handling** as regular API calls
 - **Works on all platforms** - Android, iOS, Desktop, Web
+
+## 📝 Form URL-Encoded Usage
+
+Use `DevengHttpMethod.FORM_URLENCODED` for an API that reads `application/x-www-form-urlencoded` bodies. The request is always a POST, and its body holds the `additionalFormFields`:
+
+```kotlin
+suspend fun createSession(userName: String, password: String): SessionResponse {
+    return DevengNetworkingModule.sendRequest<Unit, SessionResponse>(
+        endpoint = "/sessions",
+        requestMethod = DevengHttpMethod.FORM_URLENCODED,
+        additionalFormFields = mapOf(
+            "userName" to userName,
+            "password" to password
+        ),
+        isSessionAuthenticated = false // A sign-in carries no session token, and its 401 does not refresh the session
+    )
+}
+```
+
+- Names and values are encoded for you, so pass them as plain text.
+- Each field name has one value, because the fields are a `Map<String, String>`.
+- A `requestBody` is not sent with this method.
+- The response is read in the same way as for the other methods.
 
 ## 🔌 WebSocket Usage
 

@@ -28,6 +28,7 @@ import networking.session.RefreshCoordinator
 import networking.util.DevengHttpMethod
 import networking.util.buildRequestUrl
 import networking.session.excludeFromSessionRefresh
+import networking.util.createFormUrlEncodedContent
 import networking.util.createMultipartContent
 import networking.util.logDebug
 import networking.util.setupAllHeaders
@@ -192,6 +193,8 @@ public class DevengNetworkingModule {
                         additionalFields = additionalFormFields
                     )
                     setBody(multipartContent)
+                } else if (requestMethod == DevengHttpMethod.FORM_URLENCODED) {
+                    setBody(createFormUrlEncodedContent(formFields = additionalFormFields.orEmpty()))
                 } else if (requestBody != null) {
                     contentType(ContentType.Application.Json)
                     setBody(requestBody)
@@ -281,6 +284,8 @@ public class DevengNetworkingModule {
                         additionalFields = additionalFormFields
                     )
                     setBody(multipartContent)
+                } else if (requestMethod == DevengHttpMethod.FORM_URLENCODED) {
+                    setBody(createFormUrlEncodedContent(formFields = additionalFormFields.orEmpty()))
                 } else if (requestBody != null && requestSerializer != null) {
                     contentType(ContentType.Application.Json)
                     setBody(sharedJson?.encodeToString(requestSerializer, requestBody))
@@ -374,6 +379,8 @@ public class DevengNetworkingModule {
                         additionalFields = additionalFormFields
                     )
                     setBody(multipartContent)
+                } else if (requestMethod == DevengHttpMethod.FORM_URLENCODED) {
+                    setBody(createFormUrlEncodedContent(formFields = additionalFormFields.orEmpty()))
                 } else if (requestBody != null) {
                     contentType(ContentType.Application.Json)
                     setBody(requestBody)
